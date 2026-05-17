@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - echo Installing dependencies in frontend...
+      - npm ci --prefix frontend
+
+  build:
+    commands:
+      - echo Building React app...
+      - npm run build --prefix frontend
+
+  post_build:
+    commands:
+      - echo Build completed. Syncing dist/ to S3...
+      - aws s3 sync frontend/dist/ s3://auzzywaffles-frontend-bucket --delete
+      - echo Ensuring CloudFront serves index.html for SPA routes...
+      - node scripts/ensure-cloudfront-spa.mjs E2JYN5LPP5AL5D
+      - echo Invalidating CloudFront cache...
+      - aws cloudfront create-invalidation --distribution-id E2JYN5LPP5AL5D --paths "/*"

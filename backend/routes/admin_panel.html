@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Panel</title></head>
+<body>
+<h1>Create Event</h1>
+<form id="eventForm" method="POST" action="/admin/event">
+  <label>Name:<input type="text" name="name"/></label><br/>
+  <label>Description:<input type="text" name="description"/></label><br/>
+  <label>Duration Minutes (1-240):<input type="number" name="duration_minutes" min="1" max="240"/></label><br/>
+  <label>Side A:<input type="text" name="sideA"/></label><br/>
+  <label>Side A Color (hex):<input type="text" name="sideAColor" value="#3b82f6" pattern="^#[0-9A-Fa-f]{6}$" placeholder="#RRGGBB"/></label><br/>
+  <label>Side B:<input type="text" name="sideB"/></label><br/>
+  <label>Side B Color (hex):<input type="text" name="sideBColor" value="#ef4444" pattern="^#[0-9A-Fa-f]{6}$" placeholder="#RRGGBB"/></label><br/>
+  <button type="submit">Create</button>
+</form>
+
+<h1>Payout Event</h1>
+<form id="payoutForm" method="POST" action="/admin/payout">
+  <label>Winning Side:<input type="text" name="winner"/></label><br/>
+  <button type="submit">Payout</button>
+</form>
+
+<h1>End Active Event</h1>
+<form id="endNowForm" method="POST" action="/admin/event/end-now">
+  <button type="submit">End Active Event Now</button>
+</form>
+<form id="endSoonForm" method="POST" action="/admin/event/end-soon">
+  <button type="submit">End Active Event In 30 Seconds</button>
+</form>
+
+<h1>Extend Active Event</h1>
+<form id="addTimeForm" method="POST" action="/admin/event/add-time">
+  <button type="submit">Add 30 Seconds To Active Event</button>
+</form>
+
+<h1>Stream Session</h1>
+<form id="startStreamSessionForm" method="POST" action="/admin/stream-session/start">
+  <button type="submit">Start Stream Session</button>
+</form>
+<form id="endStreamSessionForm" method="POST" action="/admin/stream-session/end">
+  <button type="submit">End Stream Session</button>
+</form>
+
+<h1>Song Search Visibility</h1>
+<p>Current status: <strong id="songSearchStatus">Loading...</strong></p>
+<form id="enableSongSearchForm" method="POST" action="/admin/song-search/enable">
+  <button type="submit">Enable Song Search</button>
+</form>
+<form id="disableSongSearchForm" method="POST" action="/admin/song-search/disable">
+  <button type="submit">Disable Song Search</button>
+</form>
+
+<h1>Random Song Request</h1>
+<p id="randomSongRequestStatus">Press the button to pick a random request.</p>
+<div id="randomSongRequestDetails" hidden>
+  <p>Track: <strong id="randomSongRequestTrack">-</strong></p>
+  <p>Artist: <strong id="randomSongRequestArtist">-</strong></p>
+  <p>Album: <strong id="randomSongRequestAlbum">-</strong></p>
+  <p>Submitted by: <strong id="randomSongRequestUser">-</strong></p>
+</div>
+<button id="randomSongRequestRefresh" type="button">Pick Random Request</button>
+<script src="/admin/assets/admin_panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Git stuff
+.git
+.gitignore
+
+# Logs
+*.log
+
+# Temporary / OS files
+*.swp
+*.DS_Store
+
+# Build outputs
+bin/
+server
+*.out
+
+# Config / secrets
+.env
+*.pem
+*.key
+
+# Dependencies cache
+vendor/
+
+# Tests
+tests/

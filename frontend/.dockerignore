@@ -1,0 +1,45 @@
+# dependencies and build output:contentReference[oaicite:5]{index=5}
+node_modules/
+dist/
+build/
+out/
+.tmp/
+.cache/
+
+# Vite/Webpack-specific caches:contentReference[oaicite:6]{index=6}
+.vite/
+.vitepress/
+.eslintcache
+.npm/
+coverage/
+jest/
+cypress/
+cypress/screenshots/
+cypress/videos/
+reports/
+
+# environment and secrets:contentReference[oaicite:7]{index=7}
+*.env*
+*.log
+
+# TypeScript artifacts and package manager debug logs:contentReference[oaicite:8]{index=8}
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE/editor folders:contentReference[oaicite:9]{index=9}
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# lock files created by build tooling:contentReference[oaicite:11]{index=11}
+*.lock
+
+# Tests
+tests/

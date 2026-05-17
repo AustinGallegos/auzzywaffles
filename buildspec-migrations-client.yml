@@ -1,0 +1,22 @@
+version: 0.2
+
+env:
+  variables:
+    IMAGE_REPO_NAME: "auzzywaffles-migrations-client"
+    IMAGE_TAG: "latest"
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region us-west-1 | docker login --username AWS --password-stdin 233110571875.dkr.ecr.us-west-1.amazonaws.com
+  build:
+    commands:
+      - echo Building the migrations client image...
+      - docker build -f backend/migrations.Dockerfile -t $IMAGE_REPO_NAME backend
+      - docker tag $IMAGE_REPO_NAME:latest 233110571875.dkr.ecr.us-west-1.amazonaws.com/$IMAGE_REPO_NAME:$IMAGE_TAG
+  post_build:
+    commands:
+      - echo Pushing to ECR...
+      - docker push 233110571875.dkr.ecr.us-west-1.amazonaws.com/$IMAGE_REPO_NAME:$IMAGE_TAG
+      - echo Successfully pushed migrations-client image.

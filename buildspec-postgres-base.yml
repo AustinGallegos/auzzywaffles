@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region us-west-1 | docker login --username AWS --password-stdin 233110571875.dkr.ecr.us-west-1.amazonaws.com
+  build:
+    commands:
+      - echo Pulling official Postgres image...
+      - docker pull postgres:16-alpine
+      - echo Tagging image for ECR...
+      - docker tag postgres:16-alpine 233110571875.dkr.ecr.us-west-1.amazonaws.com/postgres-base:16-alpine
+      - echo Pushing to ECR...
+      - docker push 233110571875.dkr.ecr.us-west-1.amazonaws.com/postgres-base:16-alpine
